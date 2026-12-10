@@ -1,0 +1,1156 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Doc-to-RAG Studio",
+    "description": "Milestone 1: Upload, configure, parse, chunk, and inspect structured documents.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Health Check",
+        "operationId": "health_check_api_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health Check Api Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/presets": {
+      "get": {
+        "summary": "List Presets",
+        "operationId": "list_presets_api_presets_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PresetInfo"
+                  },
+                  "type": "array",
+                  "title": "Response List Presets Api Presets Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/upload": {
+      "post": {
+        "summary": "Upload Document",
+        "operationId": "upload_document_api_upload_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_document_api_upload_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chunk": {
+      "post": {
+        "summary": "Run Chunking",
+        "operationId": "run_chunking_api_chunk_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChunkRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChunkResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/download/{session_id}": {
+      "get": {
+        "summary": "Download Chunks",
+        "operationId": "download_chunks_api_download__session_id__get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "json",
+                "jsonl"
+              ],
+              "type": "string",
+              "default": "json",
+              "title": "Format"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "summary": "Health Ready",
+        "operationId": "health_ready_health_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/documents/inspect": {
+      "post": {
+        "summary": "Inspect Document",
+        "operationId": "inspect_document_documents_inspect_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_inspect_document_documents_inspect_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/documents/chunk": {
+      "post": {
+        "summary": "Chunk Document Endpoint",
+        "operationId": "chunk_document_endpoint_documents_chunk_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DocumentChunkRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentChunkResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Body_inspect_document_documents_inspect_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_inspect_document_documents_inspect_post"
+      },
+      "Body_upload_document_api_upload_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_document_api_upload_post"
+      },
+      "Chunk": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "text_for_embedding": {
+            "type": "string",
+            "title": "Text For Embedding"
+          },
+          "token_count": {
+            "type": "integer",
+            "title": "Token Count"
+          },
+          "oversize": {
+            "type": "boolean",
+            "title": "Oversize",
+            "default": false
+          },
+          "split_forced": {
+            "type": "boolean",
+            "title": "Split Forced",
+            "default": false
+          },
+          "merged_sections": {
+            "type": "boolean",
+            "title": "Merged Sections",
+            "default": false
+          },
+          "table": {
+            "anyOf": [
+              {
+                "items": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Table"
+          },
+          "doc_id": {
+            "type": "string",
+            "title": "Doc Id"
+          },
+          "chunk_id": {
+            "type": "string",
+            "title": "Chunk Id"
+          },
+          "doc_type": {
+            "type": "string",
+            "enum": [
+              "catalogue",
+              "policy",
+              "api_docs"
+            ],
+            "title": "Doc Type"
+          },
+          "source_filename": {
+            "type": "string",
+            "title": "Source Filename"
+          },
+          "source_format": {
+            "type": "string",
+            "enum": [
+              "pdf",
+              "docx",
+              "markdown"
+            ],
+            "title": "Source Format"
+          },
+          "heading_path": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Heading Path"
+          },
+          "heading_level": {
+            "type": "integer",
+            "title": "Heading Level"
+          },
+          "page_start": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Start"
+          },
+          "page_end": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page End"
+          },
+          "block_types": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Block Types"
+          },
+          "char_count": {
+            "type": "integer",
+            "title": "Char Count"
+          },
+          "overlap_tokens_actual": {
+            "type": "integer",
+            "title": "Overlap Tokens Actual",
+            "default": 0
+          },
+          "chunk_index": {
+            "type": "integer",
+            "title": "Chunk Index"
+          },
+          "prev_chunk_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prev Chunk Id"
+          },
+          "next_chunk_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Chunk Id"
+          },
+          "doc_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doc Title"
+          },
+          "parse_warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Parse Warnings"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "title": "Max Tokens"
+          },
+          "overlap_enabled": {
+            "type": "boolean",
+            "title": "Overlap Enabled"
+          },
+          "overlap_tokens": {
+            "type": "integer",
+            "title": "Overlap Tokens"
+          },
+          "extra": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Extra"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text",
+          "text_for_embedding",
+          "token_count",
+          "doc_id",
+          "chunk_id",
+          "doc_type",
+          "source_filename",
+          "source_format",
+          "heading_path",
+          "heading_level",
+          "block_types",
+          "char_count",
+          "chunk_index",
+          "max_tokens",
+          "overlap_enabled",
+          "overlap_tokens"
+        ],
+        "title": "Chunk",
+        "description": "Final chunk produced by the chunking engine."
+      },
+      "ChunkDiagnostics": {
+        "properties": {
+          "dropped_duplicates": {
+            "type": "integer",
+            "title": "Dropped Duplicates",
+            "default": 0
+          },
+          "merged_small_chunks": {
+            "type": "integer",
+            "title": "Merged Small Chunks",
+            "default": 0
+          },
+          "forced_splits": {
+            "type": "integer",
+            "title": "Forced Splits",
+            "default": 0
+          },
+          "oversize_blocks": {
+            "type": "integer",
+            "title": "Oversize Blocks",
+            "default": 0
+          },
+          "overlap_skipped_boundaries": {
+            "type": "integer",
+            "title": "Overlap Skipped Boundaries",
+            "default": 0
+          },
+          "heading_path_tokens_max": {
+            "type": "integer",
+            "title": "Heading Path Tokens Max",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "title": "ChunkDiagnostics",
+        "description": "Engine-level diagnostic counters."
+      },
+      "ChunkRequest": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Session Id",
+            "description": "Upload session identifier"
+          },
+          "doc_type": {
+            "type": "string",
+            "enum": [
+              "catalogue",
+              "policy",
+              "api_docs"
+            ],
+            "title": "Doc Type",
+            "description": "Explicitly selected document type"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "maximum": 2000.0,
+            "minimum": 50.0,
+            "title": "Max Tokens",
+            "description": "Maximum tokens per chunk (50-2000)"
+          },
+          "overlap_enabled": {
+            "type": "boolean",
+            "title": "Overlap Enabled",
+            "description": "Whether overlap between split chunks is enabled"
+          },
+          "overlap_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overlap Tokens",
+            "description": "Overlap tokens when overlap_enabled is true; must be 0 or omitted when false"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id",
+          "doc_type",
+          "max_tokens",
+          "overlap_enabled"
+        ],
+        "title": "ChunkRequest",
+        "description": "Strict user-supplied chunking configuration. No silent defaults."
+      },
+      "ChunkResponse": {
+        "properties": {
+          "stats": {
+            "$ref": "#/components/schemas/ChunkStats"
+          },
+          "chunks": {
+            "items": {
+              "$ref": "#/components/schemas/Chunk"
+            },
+            "type": "array",
+            "title": "Chunks"
+          },
+          "diagnostics": {
+            "$ref": "#/components/schemas/ChunkDiagnostics"
+          },
+          "settings_used": {
+            "$ref": "#/components/schemas/ChunkRequest"
+          }
+        },
+        "type": "object",
+        "required": [
+          "stats",
+          "chunks",
+          "diagnostics",
+          "settings_used"
+        ],
+        "title": "ChunkResponse",
+        "description": "Response from POST /api/chunk."
+      },
+      "ChunkStats": {
+        "properties": {
+          "chunk_count": {
+            "type": "integer",
+            "title": "Chunk Count"
+          },
+          "avg_tokens": {
+            "type": "number",
+            "title": "Avg Tokens"
+          },
+          "min_tokens": {
+            "type": "integer",
+            "title": "Min Tokens"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "title": "Max Tokens"
+          },
+          "p95_tokens": {
+            "type": "integer",
+            "title": "P95 Tokens"
+          },
+          "oversize_count": {
+            "type": "integer",
+            "title": "Oversize Count"
+          },
+          "split_forced_count": {
+            "type": "integer",
+            "title": "Split Forced Count"
+          },
+          "chunks_with_overlap": {
+            "type": "integer",
+            "title": "Chunks With Overlap"
+          },
+          "extractor_coverage": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Extractor Coverage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chunk_count",
+          "avg_tokens",
+          "min_tokens",
+          "max_tokens",
+          "p95_tokens",
+          "oversize_count",
+          "split_forced_count",
+          "chunks_with_overlap"
+        ],
+        "title": "ChunkStats",
+        "description": "Summary statistics for a chunking run."
+      },
+      "DoclingChunk": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "doc_id": {
+            "type": "string",
+            "title": "Doc Id"
+          },
+          "chunk_index": {
+            "type": "integer",
+            "title": "Chunk Index"
+          },
+          "display_text": {
+            "type": "string",
+            "title": "Display Text"
+          },
+          "embed_text": {
+            "type": "string",
+            "title": "Embed Text"
+          },
+          "headings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Headings"
+          },
+          "page_numbers": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Page Numbers"
+          },
+          "source_range": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Source Range"
+          },
+          "parser": {
+            "type": "string",
+            "enum": [
+              "docling",
+              "rules"
+            ],
+            "title": "Parser"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "doc_id",
+          "chunk_index",
+          "display_text",
+          "embed_text",
+          "source_range",
+          "parser"
+        ],
+        "title": "DoclingChunk",
+        "description": "Flat chunk schema populated only from Docling (or rules fallback) + request."
+      },
+      "DocumentChunkRequest": {
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Doc Id"
+          },
+          "page_start": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Start"
+          },
+          "page_end": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page End"
+          }
+        },
+        "type": "object",
+        "required": [
+          "doc_id"
+        ],
+        "title": "DocumentChunkRequest",
+        "description": "Request body for POST /documents/chunk."
+      },
+      "DocumentChunkResponse": {
+        "properties": {
+          "chunks": {
+            "items": {
+              "$ref": "#/components/schemas/DoclingChunk"
+            },
+            "type": "array",
+            "title": "Chunks"
+          },
+          "stats": {
+            "$ref": "#/components/schemas/EvalStats"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/ParseWarning"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chunks",
+          "stats"
+        ],
+        "title": "DocumentChunkResponse",
+        "description": "Response from POST /documents/chunk."
+      },
+      "EvalStats": {
+        "properties": {
+          "chunk_count": {
+            "type": "integer",
+            "title": "Chunk Count"
+          },
+          "token_p50": {
+            "type": "integer",
+            "title": "Token P50"
+          },
+          "token_p95": {
+            "type": "integer",
+            "title": "Token P95"
+          },
+          "chunks_over_max_tokens": {
+            "type": "integer",
+            "title": "Chunks Over Max Tokens"
+          },
+          "pct_with_page_numbers": {
+            "type": "number",
+            "title": "Pct With Page Numbers"
+          },
+          "pct_with_headings": {
+            "type": "number",
+            "title": "Pct With Headings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chunk_count",
+          "token_p50",
+          "token_p95",
+          "chunks_over_max_tokens",
+          "pct_with_page_numbers",
+          "pct_with_headings"
+        ],
+        "title": "EvalStats",
+        "description": "Additive evaluation stats for chunking output."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "InspectResponse": {
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "title": "Doc Id"
+          },
+          "page_count": {
+            "type": "integer",
+            "title": "Page Count"
+          },
+          "file_size": {
+            "type": "integer",
+            "title": "File Size"
+          },
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          }
+        },
+        "type": "object",
+        "required": [
+          "doc_id",
+          "page_count",
+          "file_size",
+          "filename"
+        ],
+        "title": "InspectResponse",
+        "description": "Response from POST /documents/inspect."
+      },
+      "OutlineItem": {
+        "properties": {
+          "level": {
+            "type": "integer",
+            "maximum": 4.0,
+            "minimum": 1.0,
+            "title": "Level"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "default": 1.0
+          }
+        },
+        "type": "object",
+        "required": [
+          "level",
+          "text"
+        ],
+        "title": "OutlineItem",
+        "description": "Heading entry in the document outline."
+      },
+      "ParseWarning": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Count"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ParseWarning",
+        "description": "Structured diagnostic warning produced during parsing."
+      },
+      "PresetInfo": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "catalogue",
+              "policy",
+              "api_docs"
+            ],
+            "title": "Name"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "recommended_max_tokens": {
+            "type": "integer",
+            "title": "Recommended Max Tokens"
+          },
+          "recommended_overlap_tokens": {
+            "type": "integer",
+            "title": "Recommended Overlap Tokens"
+          },
+          "min_tokens": {
+            "type": "integer",
+            "title": "Min Tokens"
+          },
+          "table_mode": {
+            "type": "string",
+            "title": "Table Mode"
+          },
+          "keep_code_whole": {
+            "type": "boolean",
+            "title": "Keep Code Whole"
+          },
+          "extractors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Extractors"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "label",
+          "description",
+          "unit",
+          "recommended_max_tokens",
+          "recommended_overlap_tokens",
+          "min_tokens",
+          "table_mode",
+          "keep_code_whole",
+          "extractors"
+        ],
+        "title": "PresetInfo",
+        "description": "Public preset metadata returned by GET /api/presets."
+      },
+      "UploadResponse": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "pdf",
+              "docx",
+              "markdown"
+            ],
+            "title": "Format"
+          },
+          "pages": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pages"
+          },
+          "outline": {
+            "items": {
+              "$ref": "#/components/schemas/OutlineItem"
+            },
+            "type": "array",
+            "title": "Outline"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/ParseWarning"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id",
+          "filename",
+          "format"
+        ],
+        "title": "UploadResponse",
+        "description": "Response from POST /api/upload. Contains NO doc_type suggestion."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

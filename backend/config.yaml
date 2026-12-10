@@ -1,0 +1,19 @@
+embedder:
+  id: BAAI/bge-small-en-v1.5
+  max_tokens: 512
+
+ingestion:
+  parser: auto
+  docling:
+    do_ocr: false
+    do_table_structure: true
+    table_mode: fast
+    num_threads: 4
+    timeout_s: 60
+  demo:
+    max_pages: 5
+    max_file_mb: 10
+  chunking:
+    max_tokens: null
+    merge_peers: true
+    repeat_table_header: true
